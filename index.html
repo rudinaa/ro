@@ -1,0 +1,867 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year, Rurez ✨</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --night: #10152e;
+  --night2: #242448;
+  --gold: #f4d58d;
+  --pink: #f2a6c2;
+  --white: #fffaf2;
+  --muted: #d5d5e8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--white);
+  background:
+    radial-gradient(ellipse at 15% 15%, #41416b55, transparent 35%),
+    radial-gradient(ellipse at 85% 55%, #743b6950, transparent 35%),
+    linear-gradient(145deg, var(--night), var(--night2));
+  font-family: "DM Sans", sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .3;
+  background-image:
+    radial-gradient(#fff 1px, transparent 1px),
+    radial-gradient(#f4d58d 1px, transparent 1px);
+  background-size: 75px 75px, 113px 113px;
+  background-position: 0 0, 35px 40px;
+  z-index: 0;
+}
+
+main, header, footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100vh;
+  padding: 170px 20px 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.hero-content {
+  max-width: 760px;
+  animation: appear 1.2s ease both;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 12px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+h1, h2 {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(48px, 9vw, 100px);
+  line-height: 1.05;
+  margin: 0;
+  text-shadow: 0 0 35px #f4d58d44;
+}
+
+h1 span {
+  color: var(--gold);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.8;
+  margin: 25px auto 32px;
+}
+
+.gold-button {
+  border: 1px solid var(--gold);
+  border-radius: 50px;
+  background: linear-gradient(120deg, #f4d58d, #e9b9c9);
+  color: #25213b;
+  padding: 15px 28px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .3s;
+  box-shadow: 0 8px 30px #f4d58d22;
+}
+
+.gold-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px #f4d58d55;
+}
+
+/* HANGING DECORATIONS */
+
+.garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ornament {
+  width: 2px;
+  height: var(--length);
+  background: linear-gradient(#f4d58d88, #f4d58d);
+  position: relative;
+  animation: sway 4s ease-in-out infinite alternate;
+  transform-origin: top;
+}
+
+.ornament::after {
+  content: "";
+  position: absolute;
+  bottom: -15px;
+  left: -13px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: var(--ball);
+  box-shadow: 0 0 18px var(--ball);
+  border: 2px solid #ffffff77;
+}
+
+.ornament:nth-child(1) {
+  --length: 85px;
+  --ball: #e9a8c4;
+}
+
+.ornament:nth-child(2) {
+  --length: 120px;
+  --ball: #f4d58d;
+  animation-delay: -.7s;
+}
+
+.ornament:nth-child(3) {
+  --length: 65px;
+  --ball: #9db6e8;
+  animation-delay: -1.2s;
+}
+
+.ornament:nth-child(4) {
+  --length: 110px;
+  --ball: #f4d58d;
+  animation-delay: -.4s;
+}
+
+.ornament:nth-child(5) {
+  --length: 75px;
+  --ball: #e9a8c4;
+  animation-delay: -1.6s;
+}
+
+.ornament:nth-child(6) {
+  --length: 130px;
+  --ball: #9db6e8;
+  animation-delay: -.9s;
+}
+
+.ornament:nth-child(7) {
+  --length: 90px;
+  --ball: #f4d58d;
+  animation-delay: -1.4s;
+}
+
+.ornament:nth-child(8) {
+  --length: 115px;
+  --ball: #e9a8c4;
+  animation-delay: -.3s;
+}
+
+.ornament:nth-child(9) {
+  --length: 70px;
+  --ball: #9db6e8;
+  animation-delay: -1.1s;
+}
+
+/* STARS */
+
+.star {
+  position: absolute;
+  color: var(--gold);
+  animation: twinkle 2s infinite alternate;
+  pointer-events: none;
+}
+
+.star.one {
+  top: 25%;
+  left: 12%;
+  font-size: 27px;
+}
+
+.star.two {
+  top: 48%;
+  right: 10%;
+  font-size: 22px;
+  animation-delay: .8s;
+}
+
+.star.three {
+  top: 75%;
+  left: 18%;
+  font-size: 17px;
+  animation-delay: 1.2s;
+}
+
+.star.four {
+  top: 20%;
+  right: 20%;
+  font-size: 15px;
+  animation-delay: .4s;
+}
+
+section {
+  padding: 85px 20px;
+  max-width: 1050px;
+  margin: auto;
+  text-align: center;
+}
+
+.section-label {
+  color: var(--pink);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 14px;
+}
+
+h2 {
+  font-size: clamp(34px, 6vw, 52px);
+  color: var(--gold);
+  margin: 0 0 18px;
+}
+
+.section-intro {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 600px;
+  margin: 0 auto 35px;
+}
+
+/* PHOTO DECORATIONS */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 55px 30px;
+  max-width: 850px;
+  margin: 75px auto 45px;
+  align-items: center;
+}
+
+.photo {
+  position: relative;
+  padding: 7px;
+  background: linear-gradient(135deg, #f4d58d, #fffaf2, #e9a8c4);
+  border-radius: 5px;
+  box-shadow: 0 0 20px #f4d58d44;
+  transform: rotate(var(--tilt));
+  transition: .4s;
+}
+
+.photo::before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 45px;
+  background: var(--gold);
+  top: -45px;
+  left: 50%;
+}
+
+.photo::after {
+  content: "✦";
+  position: absolute;
+  top: -62px;
+  left: calc(50% - 7px);
+  color: var(--gold);
+  font-size: 15px;
+}
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  border-radius: 2px;
+}
+
+.photo:hover {
+  transform: scale(1.07) rotate(0deg);
+  z-index: 3;
+  box-shadow: 0 0 30px #f4d58d88;
+}
+
+.photo1 { --tilt: -7deg; }
+.photo2 { --tilt: 5deg; }
+.photo3 { --tilt: -4deg; }
+.photo4 { --tilt: 6deg; }
+.photo5 { --tilt: -5deg; }
+.photo6 { --tilt: 4deg; }
+
+/* LETTER */
+
+.memory-card,
+.letter-card {
+  max-width: 750px;
+  margin: 35px auto 0;
+  padding: 38px;
+  border: 1px solid #f4d58d66;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #ffffff12, #ffffff07);
+  box-shadow: 0 20px 55px #0003;
+  backdrop-filter: blur(10px);
+}
+
+.letter-card {
+  text-align: left;
+  position: relative;
+}
+
+.letter-card::before {
+  content: "✦";
+  color: var(--gold);
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 23px;
+}
+
+.letter-card p,
+.memory-card p {
+  color: #f2eff8;
+  line-height: 2;
+  font-size: 16px;
+  margin: 0;
+}
+
+.signature {
+  color: var(--pink);
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  margin-top: 25px;
+}
+
+.final-note {
+  color: var(--pink) !important;
+  font-family: "Playfair Display", serif;
+  font-size: 23px !important;
+  line-height: 1.7 !important;
+  margin-top: 15px !important;
+}
+
+.hidden-section {
+  display: none;
+}
+
+/* MUSIC */
+
+.music-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 20px;
+  border: 1px solid #f4d58d77;
+  border-radius: 50px;
+  background: #ffffff10;
+  margin-top: 30px;
+}
+
+.music-box button {
+  border: 0;
+  color: var(--night);
+  background: var(--gold);
+  border-radius: 50px;
+  padding: 10px 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.music-box span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* CONFETTI */
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  width: 7px;
+  height: 12px;
+  background: var(--piece);
+  opacity: .8;
+  z-index: 5;
+  pointer-events: none;
+  animation: fall var(--duration) linear infinite;
+  animation-delay: var(--delay);
+  left: var(--left);
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 35px 15px 45px;
+  color: #c9c5d9;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* ANIMATIONS */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sway {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: .35;
+    transform: scale(.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(650deg);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .hero {
+    padding-top: 150px;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px 20px;
+  }
+
+  .memory-card,
+  .letter-card {
+    padding: 25px 20px;
+  }
+
+  section {
+    padding: 65px 18px;
+  }
+}
+
+@media (max-width: 390px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .music-box {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .music-box span {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP GARLAND -->
+
+<div class="garland">
+  <i class="ornament"></i>
+  <i class="ornament"></i>
+  <i class="ornament"></i>
+  <i class="ornament"></i>
+  <i class="ornament"></i>
+  <i class="ornament"></i>
+  <i class="ornament"></i>
+  <i class="ornament"></i>
+  <i class="ornament"></i>
+</div>
+
+<!-- STARS -->
+
+<div class="star one">✦</div>
+<div class="star two">✧</div>
+<div class="star three">✦</div>
+<div class="star four">✧</div>
+
+<div id="confetti"></div>
+
+<!-- HERO -->
+
+<header class="hero">
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      A little celebration for someone special
+    </div>
+
+    <h1>
+      Happy New<br>
+      <span>Year, Rurez!</span>
+    </h1>
+
+    <p>
+      Five years of friendship, a million memories,
+      and another year to make even more.
+    </p>
+
+    <button class="gold-button" id="startBtn">
+      Open your little surprise ✨
+    </button>
+<div class="music-box">
+  <button id="musicBtn">♫ Play</button>
+  <span>This song reminds me of you ❤️</span>
+</div>
+
+  </div>
+</header>
+
+<main>
+
+<!-- MEMORIES -->
+
+<section id="memories" class="hidden-section">
+
+  <div class="section-label">
+    A little trip down memory lane
+  </div>
+
+  <h2>Our Little Memories</h2>
+
+  <p class="section-intro">
+    Five years, countless moments, and memories I wouldn't trade for anything.
+  </p>
+
+  <div class="gallery">
+
+    <div class="photo photo1">
+      <img
+        src="https://i.postimg.cc/pXZrStSz/photo-2026-12-26-16-32-10.jpg"
+        alt="Memory 1">
+    </div>
+
+    <div class="photo photo2">
+      <img
+        src="https://i.postimg.cc/VNSN50kq/photo-2026-10-11-05-34-39.jpg"
+        alt="Memory 2">
+    </div>
+
+    <div class="photo photo3">
+      <img
+        src="https://i.postimg.cc/X7V7dzvW/photo-2026-10-11-05-34-31.jpg"
+        alt="Memory 3">
+    </div>
+
+    <div class="photo photo4">
+      <img
+        src="https://i.postimg.cc/T3sd82J2/photo-2026-10-11-05-34-15.jpg"
+        alt="Memory 4">
+    </div>
+
+    <div class="photo photo5">
+      <img
+        src="https://i.postimg.cc/bJcqJ6Mq/photo-2026-10-11-05-34-24.jpg"
+        alt="Memory 5">
+    </div>
+
+    <div class="photo photo6">
+      <img
+        src="https://i.postimg.cc/pXGx8V7F/photo-2026-10-11-05-34-27.jpg"
+        alt="Memory 6">
+    </div>
+
+  </div>
+
+  <button class="gold-button" id="letterBtn">
+    There's a message for you 💌
+  </button>
+
+</section>
+
+<!-- LETTER -->
+
+<section id="letter" class="hidden-section">
+
+  <div class="section-label">
+    A message from me to you
+  </div>
+
+  <h2>Dear Rurez ♡</h2>
+
+  <div class="letter-card">
+
+    <p>
+      HAPPY NEW YEAR, RUREZ!! ❤️✨
+
+      <br><br>
+
+      I honestly can't believe we've been friends for five whole years.
+      FIVE YEARS!! It feels like yesterday, and somehow you've become
+      such a special part of my life. We've shared so many memories,
+      laughed over the most random things, had endless conversations,
+      and made moments that I'll always remember.
+
+      <br><br>
+
+      I'm so grateful that life brought you into my life. Thank you
+      for being there, for all the laughs, the silly moments, and
+      everything we've shared. I hope you know how much you mean
+      to me and how much I appreciate having you around.
+
+      <br><br>
+
+      I wish you a year full of happiness, success, beautiful
+      surprises, and everything your heart wants. I hope you
+      achieve every single thing you've been dreaming of and
+      never run out of reasons to smile.
+
+      <br><br>
+
+      And I hope that five years from now, we'll still be
+      celebrating New Year together, laughing about old memories
+      and making new ones. No matter how much life changes,
+      I hope our friendship stays just the way it is.
+
+      <br><br>
+
+      Here's to five years of us and many, many more to come.
+      LOVE YOUUU, RUREZ! ❤️
+    </p>
+
+    <div class="signature">
+      With love, always ♡
+    </div>
+
+  </div>
+
+  <button class="gold-button" id="lastBtn" style="margin-top:35px">
+    One last thing... ✨
+  </button>
+
+</section>
+
+<!-- LAST MESSAGE -->
+
+<section id="last" class="hidden-section">
+
+  <div class="section-label">Just for you</div>
+
+  <h2>One Last Thing</h2>
+
+  <div class="memory-card">
+
+    <p class="final-note">
+      This song reminds me of you so much.
+      Every time I hear it, I think of you. ❤️🎶
+    </p>
+
+    <p style="margin-top:25px;color:var(--gold)">
+      Happy New Year, Rurez. Here's to us! ✨
+    </p>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  MADE WITH LOVE · FIVE YEARS & COUNTING ✨
+</footer>
+
+<!-- MUSIC -->
+
+<audio id="bgMusic" preload="metadata">
+  <source
+    src="https://slippery-magenta-wthi6wgb.edgeone.dev/"
+    type="audio/mpeg">
+</audio>
+
+<script>
+
+// REVEAL SECTIONS
+
+function revealSection(id) {
+  const section = document.getElementById(id);
+
+  section.classList.remove("hidden-section");
+  section.style.animation = "none";
+
+  void section.offsetWidth;
+
+  section.style.animation = "appear .9s ease both";
+
+  setTimeout(() => {
+    section.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }, 100);
+}
+
+document.getElementById("startBtn").addEventListener("click", () => {
+  revealSection("memories");
+});
+
+document.getElementById("letterBtn").addEventListener("click", () => {
+  revealSection("letter");
+});
+
+document.getElementById("lastBtn").addEventListener("click", () => {
+  revealSection("last");
+});
+
+// MUSIC PLAYER
+
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+const musicStatus = document.getElementById("musicStatus");
+
+musicBtn.addEventListener("click", async () => {
+
+  if (music.paused) {
+
+    try {
+      await music.play();
+
+      musicBtn.textContent = "Ⅱ Pause our song";
+      musicStatus.textContent = "Now playing ♡";
+
+    } catch (error) {
+
+      musicStatus.textContent = "The audio link couldn't be played";
+
+    }
+
+  } else {
+
+    music.pause();
+
+    musicBtn.textContent = "♫ Play our song";
+    musicStatus.textContent = "Paused";
+
+  }
+
+});
+
+music.addEventListener("ended", () => {
+  musicBtn.textContent = "♫ Play our song";
+  musicStatus.textContent = "A song that reminds me of you";
+});
+
+music.addEventListener("error", () => {
+  musicStatus.textContent = "Check the audio link";
+});
+
+// CONFETTI
+
+const confetti = document.getElementById("confetti");
+
+const colors = [
+  "#f4d58d",
+  "#e9a8c4",
+  "#9db6e8",
+  "#fffaf2"
+];
+
+for (let i = 0; i < 35; i++) {
+
+  const piece = document.createElement("i");
+
+  piece.className = "confetti";
+
+  piece.style.setProperty(
+    "--left",
+    Math.random() * 100 + "%"
+  );
+
+  piece.style.setProperty(
+    "--piece",
+    colors[i % colors.length]
+  );
+
+  piece.style.setProperty(
+    "--duration",
+    (7 + Math.random() * 8) + "s"
+  );
+
+  piece.style.setProperty(
+    "--delay",
+    (-Math.random() * 12) + "s"
+  );
+
+  confetti.appendChild(piece);
+
+}
+
+</script>
+
+</body>
+</html>
